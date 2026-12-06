@@ -6,6 +6,7 @@ const Requestlogger = require('./middlewares/logger.js');
 const errorhandler = require('./middlewares/errorHandler.js'); 
 
 const PostRoutes = require('./routes/post.route.js');
+const UserRoutes = require('./routes/user.route.js');
 
 const app = express();
 const PORT = process.env.PORT;
@@ -19,6 +20,7 @@ app.use(cors('*'));
 app.use(Requestlogger);
 
 app.use('/api', PostRoutes);
+app.use('/api/users', UserRoutes);
 
 app.use(errorhandler);
 

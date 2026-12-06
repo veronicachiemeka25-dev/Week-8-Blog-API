@@ -1,4 +1,4 @@
-
+const requireAuth = require('../middlewares/requireAuth');
 
 const express = require('express');
 
@@ -10,20 +10,25 @@ const {
     deletePostById, 
     searchPost,
 } = require('../controllers/post.controller'); 
+const {
+    validatePost,
+    validateUpdatePost,
+}  = require('../validations/post.validation.js');
+
         
         
 
 const router = express.Router()
 
-router.post('/post', createPost);
+router.post('/post', validatePost, requireAuth, createPost);
 
-router.get('/post', getAllPost);
+router.get('/post', requireAuth, getAllPost);
 
-router.get('/post/search', searchPost);
+router.get('/post/search', requireAuth, searchPost);
 
-router.get('/post/:id', getPostById);
+router.get('/post/:id', requireAuth, getPostById);
 
-router.put('/post/:id', updatePostById);
+router.put('/post/:id',  validateUpdatePost, updatePostById);
 
 router.delete('/post/:id', deletePostById);
 

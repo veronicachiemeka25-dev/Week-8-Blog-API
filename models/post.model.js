@@ -1,3 +1,4 @@
+const { required } = require('joi');
 const mongoose = require('mongoose'); 
  
 const postSchema = new mongoose.Schema({
@@ -12,14 +13,15 @@ const postSchema = new mongoose.Schema({
         minLength: 20,
     },
     author:{
-        type: String,
-        default: 'Guest',
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
     },
 },
 { timestamps: true }
 );
 
-postSchema.index({ title: 'text', content: 'text', author: 'text'});
+postSchema.index({ title: 'text', content: 'text' });
 
 const Post = mongoose.model('Post', postSchema);
 

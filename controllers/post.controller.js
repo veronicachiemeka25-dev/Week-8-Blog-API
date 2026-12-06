@@ -1,31 +1,14 @@
   
 const Joi = require('joi')
 
-const PostModel = require("../models/post.model.js")
-  
+const PostModel = require("../models/post.model.js");
 const createPost = async(req, res, next) => {
-    const postSchema = Joi.object({
-        title: Joi.string().min(5).required(),
-        content: Joi.string().min(20).required(),
-        author: Joi.string().optional().default('Guest')
-    });
-
-    const {error ,value} = postSchema.validate(req.body);
-   
-    if(error) {
-        return res
-        .status(400)
-        .json({
-          error,
-        });
-}
-
-    try {
-        const { title, content, author } = value;
-        const newPost = new PostModel ({
-            title,
-            content,
-            author: author || "Guest",
+try {
+    const newPost = new PostModel({
+       
+        title: req.body.title,
+        content: req.body.content,
+        author: req.user._id
         }); 
         await newPost.save();
 
@@ -34,25 +17,19 @@ const createPost = async(req, res, next) => {
             data: newPost,
         });
     } catch (error) {
-
         console.error(error)
        next(error); 
     }
     };
-  
+ 
   const getAllPost = async(req, res, next) => {
-    const {limit = 10, page = 1} = req.query
-
-    const skip = (page -1) * limit;
     try {
-        const post = await PostModel.find({})
-        .sort({createdAt: -1})
-        .limit(limit)
-        .skip(skip);
-
+        console.log(req.user);
+        const posts = await PostModel.find().populate("author", "name_id email");
+        
         return res.status(200).json({
         message: 'post fetched',
-        data: post,
+        data: posts,
         });
     } catch (error) {
       console.error(error)
@@ -82,18 +59,6 @@ const createPost = async(req, res, next) => {
     };
   
      const updatePostById = async(req, res, next) => {
-
-         const postSchema = Joi.object({
-        title: Joi.string().min(5).optional(),
-        content: Joi.string().min(20).optional(),
-        author: Joi.string().optional()
-    });
-
-    const {error ,value} = postSchema.validate(req.body); 
-
-    if(error) {
-        return res.status(400).json('Please provide post title and content');
-}
     try {
         const updatedPost = await PostModel.findByIdAndUpdate(
             req.params.id, 
@@ -124,7 +89,7 @@ const createPost = async(req, res, next) => {
         const post = await PostModel.findByIdAndDelete(req.params.id);
 
         if (!post) {
-            return res.status(200).json({
+            return res.status(404).json({
                 message: 'Post not found',
             });
         }
