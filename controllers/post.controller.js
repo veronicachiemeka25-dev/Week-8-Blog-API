@@ -1,15 +1,16 @@
   
 const Joi = require('joi')
 
-const PostModel = require("../models/post.model.js");
+const PostModel = require('../models/post.model.js');
+
 const createPost = async(req, res, next) => {
 try {
     const newPost = new PostModel({
-       
-        title: req.body.title,
+       title: req.body.title,
         content: req.body.content,
-        author: req.user._id
+        userId: req.user._id,
         }); 
+       
         await newPost.save();
 
         return res.status(200).json({
@@ -24,8 +25,7 @@ try {
  
   const getAllPost = async(req, res, next) => {
     try {
-        console.log(req.user);
-        const posts = await PostModel.find().populate("author", "name_id email");
+        const posts = await PostModel.find().populate("author", "name _id email");
         
         return res.status(200).json({
         message: 'post fetched',
@@ -109,17 +109,16 @@ try {
       });
     }
 
-    const post = await PostModel.find(
+    const searchResult = await PostModel.find(
       { $text: { $search: query } },
       { score: { $meta: 'textScore' } }
     ).sort({ score: { $meta: 'textScore' } });
 
     return res.status(200).json({
-      message: 'Post fetched',
-      data: post,
+      message: 'search result',
+      data: searchResult,
     });
   } catch (error) {
-    console.error(error);
     next(error);
   }
 };
@@ -130,4 +129,4 @@ try {
         updatePostById,
         deletePostById,
         searchPost,
-    }
+    };

@@ -15,7 +15,7 @@ const {error} = registerSchema.validate(req.body)
 if (error){
     return res.status(400).json({message: error.details[0].message})
 }
-try{
+try {
     const {email, password, name} = req.body;
 
     const existingUser = await UserModel.findOne({email: email})
@@ -52,16 +52,16 @@ const loginSchema = Joi.object({
 });
 
 const {error} = loginSchema.validate(req.body)
-if (error){
-    return res.status(400).json({message: error.details[0].message})
+if (error) {
+    return res.status(400).json({ message: error.details[0].message });
 }
-try{
-    const {email, password} = req.body
+try {
+    const {email, password} = req.body;
 
 const user = await UserModel.findOne({email: email})
 
-if (!user){
-    return res.status(400).json({message: "User does not exist"})
+if (!user) {
+    return res.status(404).json({ message: 'User does not exist'});
 }
 
 const isMatch = await bcrypt.compare(password, user.password);
@@ -74,15 +74,15 @@ const token = jwt.sign(
 );
 
 const resUser = {
-    id: user._id,
+    _id: user._id,
     email: user.email,
     name: user.name,
-}
-return res.status(200).json({message: "Logged In", user: resUser, token});
+};
 
+return res.status(200).json({ message: 'Logged In', user: resUser, token });
 } catch (error) {
     next(error);
 }
 };
 
-module.exports = { loginUser, registerUser};
+module.exports = { loginUser, registerUser };

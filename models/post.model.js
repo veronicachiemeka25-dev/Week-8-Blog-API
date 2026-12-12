@@ -1,4 +1,4 @@
-const { required } = require('joi');
+
 const mongoose = require('mongoose'); 
  
 const postSchema = new mongoose.Schema({
@@ -12,7 +12,7 @@ const postSchema = new mongoose.Schema({
         required: true,
         minLength: 20,
     },
-    author:{
+    author: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true,

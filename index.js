@@ -20,7 +20,7 @@ app.use(cors('*'));
 app.use(Requestlogger);
 
 app.use('/api', PostRoutes);
-app.use('/api/users', UserRoutes);
+app.use('/api/users/', UserRoutes);
 
 app.use(errorhandler);
 

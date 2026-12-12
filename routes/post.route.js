@@ -20,17 +20,17 @@ const {
 
 const router = express.Router()
 
-router.post('/post', validatePost, requireAuth, createPost);
+router.post('/posts', requireAuth, validatePost, createPost);
 
-router.get('/post', requireAuth, getAllPost);
+router.get('/posts', requireAuth, getAllPost);
 
-router.get('/post/search', requireAuth, searchPost);
+router.get('/posts/search', requireAuth, searchPost);
 
-router.get('/post/:id', requireAuth, getPostById);
+router.get('/posts/:id', requireAuth, getPostById);
 
-router.put('/post/:id',  validateUpdatePost, updatePostById);
+router.put('/posts/:id', requireAuth, validateUpdatePost, updatePostById);
 
-router.delete('/post/:id', deletePostById);
+router.delete('/posts/:id', requireAuth, deletePostById);
 
  
 
