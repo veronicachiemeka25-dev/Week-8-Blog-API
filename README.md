@@ -30,6 +30,7 @@ POST /api/posts (protected - needs token)
 PUT /api/posts/:id (protected)
 DELETE /api/posts/:id (protected)
 
+<img width="739" height="434" alt="Get-api-posts" src="https://github.com/user-attachments/assets/88365ec4-9898-405b-8915-e29c7adef3d0" />
+
 ## Author
 Veronica Chiemeka - Backend Developer
-<img width="739" height="434" alt="Get-api-posts" src="https://github.com/user-attachments/assets/88365ec4-9898-405b-8915-e29c7adef3d0" />
