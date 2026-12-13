@@ -4,7 +4,6 @@ A secure REST API for a blogging platform built with Node.js, Express and MongoD
 
 [Live Demo](https://week-8-blog-api-pkq5.onrender.com/api/posts)
 
-<img width="739" height="434" alt="Get-api-posts" src="https://github.com/user-attachments/assets/04d7e3d1-c63b-4b7e-adcb-94ac7f054b71" />
 [Portfolio](https://veronica-chiemeka-portfolio.netlify.app/)
 
 ## Features
